@@ -20,5 +20,15 @@ namespace KPBi_PassGen2
         {
             InitializeComponent();
         }
+
+        private void buttonGenerate_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void buttonCopy_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
