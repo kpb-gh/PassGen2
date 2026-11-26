@@ -23,12 +23,58 @@ namespace KPBi_PassGen2
 
         private void buttonGenerate_Click(object sender, RoutedEventArgs e)
         {
-
+            int len = 8; int.TryParse(textBoxLength.Text, out len);
+            string exclude = textBoxExclude.Text;
+            string include = textBoxInclude.Text;
+            string valid_characters = GetValidCharacters(include, exclude);
+            textBoxOutput.Text = GeneratePass(len, valid_characters);
         }
 
         private void buttonCopy_Click(object sender, RoutedEventArgs e)
         {
+            Clipboard.SetText(textBoxOutput.Text);
+            textBoxOutput.Clear();
+        }
 
+        private string GetValidCharacters(string include, string exclude)
+        {
+            string return_result = include;
+            if (radioLoLetters.IsChecked == true)
+            {
+                return_result += "abcdefghijklmnopqrstuvwxyz";
+            }
+            if (radioUpLetters.IsChecked == true)
+            {
+                return_result += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            }
+            if (radioSpecial.IsChecked == true)
+            {
+                return_result += " !£$%^&*()<>,.[]{};'#:@~";
+            }
+            if (radioNumbers.IsChecked == true)
+            {
+                return_result += "1234567890";
+            }
+            foreach (char c in exclude) // exclude overrides include, at least for now
+            {
+                if (return_result.Contains(c))
+                {
+                    return_result = return_result.Replace(c.ToString(), "");
+                }
+            }
+            return return_result;
+        }
+
+        private string GeneratePass(int len, string valid_chars)
+        {
+            string output = "";
+            char[] whitelist = valid_chars.ToCharArray();
+            for (int i = 0; i < len; i++)
+            {
+                Random r = new Random();
+                output += whitelist[r.Next(whitelist.Length)];
+            }
+            return output;
         }
     }
 }
