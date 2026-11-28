@@ -38,7 +38,10 @@ namespace KPBi_PassGen2
         private void buttonCopy_Click(object sender, RoutedEventArgs e)
         {
             Clipboard.SetText(textBoxOutput.Text);
-            textBoxOutput.Clear();
+            if (checkClearOnCopy.IsChecked == true)
+            {
+                textBoxOutput.Clear();
+            }
         }
 
         private string GetValidCharacters(string include, string exclude)
