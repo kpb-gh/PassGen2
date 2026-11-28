@@ -21,5 +21,6 @@
         <Label x:Name="labelExclude" Content="Exclude from password" HorizontalAlignment="Left" Margin="10,135,0,0" VerticalAlignment="Top" Foreground="White"/>
         <Label x:Name="labelLength" Content="Password length" HorizontalAlignment="Left" Margin="10,158,0,0" VerticalAlignment="Top" Foreground="White"/>
         <TextBox x:Name="textBoxLength" HorizontalAlignment="Left" Margin="142,162,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="240"/>
+        <Button x:Name="buttonClear" Content="Clear all Text Boxes" HorizontalAlignment="Right" Margin="0,58,10,0" VerticalAlignment="Top" Click="buttonClear_Click"/>
     </Grid>
 </Window>

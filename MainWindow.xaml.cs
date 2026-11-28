@@ -81,5 +81,13 @@ namespace KPBi_PassGen2
             }
             return output;
         }
+
+        private void buttonClear_Click(object sender, RoutedEventArgs e)
+        {
+            textBoxExclude.Clear();
+            textBoxInclude.Clear();
+            textBoxLength.Clear();
+            textBoxOutput.Clear();
+        }
     }
 }
