@@ -23,7 +23,12 @@ namespace KPBi_PassGen2
 
         private void buttonGenerate_Click(object sender, RoutedEventArgs e)
         {
-            int len = 8; int.TryParse(textBoxLength.Text, out len);
+            int len; int.TryParse(textBoxLength.Text, out len);
+            if (len == 0) 
+            {
+                len = 8;
+                textBoxLength.Text = "8";
+            }
             string exclude = textBoxExclude.Text;
             string include = textBoxInclude.Text;
             string valid_characters = GetValidCharacters(include, exclude);
