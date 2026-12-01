@@ -44,29 +44,7 @@ namespace KPBi_PassGen2
             {
                 if (memorableDictionary.Count == 0)
                 {
-                    OpenFileDialog getFile = new()
-                    {
-                        Filter = "Text File (*.txt)|*.txt|All files (*.*)|*.*",
-                        CheckFileExists = true,
-                    };
-                    if (getFile.ShowDialog() != true)
-                    {
-                        MessageBox.Show("No dictionary selected. Aborting.");
-                    } else
-                    {
-                        try
-                        {
-                            StreamReader sr = new(getFile.FileName);
-                            while (!sr.EndOfStream)
-                            {
-                                memorableDictionary.Add(sr.ReadLine());
-                            }
-                            sr.Close();
-                        } catch
-                        {
-                            MessageBox.Show("Error.");
-                        }
-                    }
+                    UpdateMemorableDictionary();
                 }
                 // todo
             }
@@ -128,6 +106,35 @@ namespace KPBi_PassGen2
             textBoxInclude.Clear();
             textBoxLength.Clear();
             textBoxOutput.Clear();
+        }
+
+        private void UpdateMemorableDictionary()
+        {
+            OpenFileDialog getFile = new()
+            {
+                Filter = "Text File (*.txt)|*.txt|All files (*.*)|*.*",
+                CheckFileExists = true,
+            };
+            if (getFile.ShowDialog() != true)
+            {
+                MessageBox.Show("No dictionary selected. Aborting.");
+            }
+            else
+            {
+                try
+                {
+                    StreamReader sr = new(getFile.FileName);
+                    while (!sr.EndOfStream)
+                    {
+                        memorableDictionary.Add(sr.ReadLine());
+                    }
+                    sr.Close();
+                }
+                catch
+                {
+                    MessageBox.Show("Error.");
+                }
+            }
         }
     }
 }
