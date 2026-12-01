@@ -46,7 +46,7 @@ namespace KPBi_PassGen2
                 {
                     UpdateMemorableDictionary();
                 }
-                // todo
+                textBoxOutput.Text = GeneratePassMemorable(len);
             }
         }
 
@@ -92,9 +92,9 @@ namespace KPBi_PassGen2
         {
             string output = "";
             char[] whitelist = valid_chars.ToCharArray();
+            Random r = new Random();
             for (int i = 0; i < len; i++)
             {
-                Random r = new Random();
                 output += whitelist[r.Next(whitelist.Length)];
             }
             return output;
@@ -126,7 +126,11 @@ namespace KPBi_PassGen2
                     StreamReader sr = new(getFile.FileName);
                     while (!sr.EndOfStream)
                     {
-                        memorableDictionary.Add(sr.ReadLine());
+                        var line = sr.ReadLine();
+                        if (line != null && line != string.Empty)
+                        {
+                            memorableDictionary.Add(line);
+                        }
                     }
                     sr.Close();
                 }
@@ -135,6 +139,17 @@ namespace KPBi_PassGen2
                     MessageBox.Show("Error.");
                 }
             }
+        }
+
+        private string GeneratePassMemorable(int len)
+        {
+            string output = "";
+            Random r = new Random();
+            for (int i = 0; i < len; i++)
+            {
+                output += memorableDictionary[r.Next(0, memorableDictionary.Count)] + " ";
+            }
+            return output[..^1];
         }
     }
 }
