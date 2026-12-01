@@ -1,6 +1,9 @@
-﻿using System.Text;
+﻿using Microsoft.Win32;
+using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -16,6 +19,7 @@ namespace KPBi_PassGen2
     /// </summary>
     public partial class MainWindow : Window
     {
+        private List<string> memorableDictionary = [];
         public MainWindow()
         {
             InitializeComponent();
@@ -31,8 +35,41 @@ namespace KPBi_PassGen2
             }
             string exclude = textBoxExclude.Text;
             string include = textBoxInclude.Text;
-            string valid_characters = GetValidCharacters(include, exclude);
-            textBoxOutput.Text = GeneratePass(len, valid_characters);
+            if (checkMemorableMode.IsChecked == false)
+            {
+                string valid_characters = GetValidCharacters(include, exclude);
+                textBoxOutput.Text = GeneratePass(len, valid_characters);
+            }
+            else
+            {
+                if (memorableDictionary.Count == 0)
+                {
+                    OpenFileDialog getFile = new()
+                    {
+                        Filter = "Text File (*.txt)|*.txt|All files (*.*)|*.*",
+                        CheckFileExists = true,
+                    };
+                    if (getFile.ShowDialog() != true)
+                    {
+                        MessageBox.Show("No dictionary selected. Aborting.");
+                    } else
+                    {
+                        try
+                        {
+                            StreamReader sr = new(getFile.FileName);
+                            while (!sr.EndOfStream)
+                            {
+                                memorableDictionary.Add(sr.ReadLine());
+                            }
+                            sr.Close();
+                        } catch
+                        {
+                            MessageBox.Show("Error.");
+                        }
+                    }
+                }
+                // todo
+            }
         }
 
         private void buttonCopy_Click(object sender, RoutedEventArgs e)
